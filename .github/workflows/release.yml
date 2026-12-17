@@ -48,7 +48,8 @@ jobs:
           image="mamapapabank:$version"
           docker build --build-arg BUILD_ARCH="$ARCH" --build-arg BUILD_VERSION="$version" -t "$image" mama_papa_bank
           docker run -d --name bank -p 127.0.0.1:3002:8000 "$image"
-          curl -fsS --retry 10 --retry-connrefused http://127.0.0.1:3002/health | jq -e --arg v "$version" '.ok and .version == $v'
+          curl -fsS --retry 10 --retry-delay 1 --retry-all-errors --max-time 5 -o health.json http://127.0.0.1:3002/health
+          jq -e --arg v "$version" '.ok and .version == $v' health.json
           docker save "$image" | gzip > "mamapapabank-$version-$ARCH.tar.gz"
       - uses: actions/upload-artifact@v4
         with:

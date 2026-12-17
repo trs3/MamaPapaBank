@@ -2,7 +2,7 @@
 FROM python:3.13-slim-bookworm
 # Home Assistant liest Architektur und Version aus den Metadaten des Images.
 ARG BUILD_ARCH
-ARG BUILD_VERSION=1.9.0
+ARG BUILD_VERSION=1.9.1
 LABEL io.hass.name="MamaPapaBank" io.hass.description="Virtuelle Taschengeldkonten" io.hass.type="addon" io.hass.arch="${BUILD_ARCH}" io.hass.version="${BUILD_VERSION}"
 # Fehlende Zeitzonendaten schon beim Bauen erkennen, bevor automatische Buchungen starten.
 RUN python -c "from zoneinfo import ZoneInfo; ZoneInfo('Europe/Berlin')"

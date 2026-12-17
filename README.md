@@ -38,8 +38,8 @@ docker compose start bank
 Unter [Releases](https://github.com/trs3/MamaPapaBank/releases) stehen nach erfolgreichem Build die Images für AMD64 und ARM64 (aarch64) mit SHA-256-Prüfsummen bereit. Für eine neue Installation auf einem Mac mit Apple-Chip das aarch64-Archiv herunterladen und im Downloadordner ausführen.
 
 ```sh
-docker load -i mamapapabank-1.9.0-aarch64.tar.gz
-docker run -d --name mamapapabank --restart unless-stopped -p 127.0.0.1:3002:8000 -v mamapapabank-data:/data mamapapabank:1.9.0
+docker load -i mamapapabank-1.9.1-aarch64.tar.gz
+docker run -d --name mamapapabank --restart unless-stopped -p 127.0.0.1:3002:8000 -v mamapapabank-data:/data mamapapabank:1.9.1
 ```
 
 Auf einem Intel- oder AMD-Rechner das amd64-Archiv verwenden. Eine bestehende Compose-Installation weiterhin mit Compose aktualisieren, damit sie ihr bisheriges Datenvolume nutzt.

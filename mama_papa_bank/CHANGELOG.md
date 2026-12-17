@@ -1,3 +1,7 @@
+# 1.9.1
+
+- Die Prüfung der Docker-Images wartet beim Start, bis der Server antwortet.
+
 # 1.9.0
 
 - Die Fußzeile zeigt die installierte Version auch vor der Anmeldung.
