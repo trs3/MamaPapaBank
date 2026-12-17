@@ -1,5 +1,16 @@
+# Lokale Einstellungen und Kontodaten gehören nicht ins Repository.
 .env
 data/
+# Automatisch erzeugte Python- und macOS-Dateien
 __pycache__/
 .DS_Store
+# Auch lokale SQLite-Sicherungen und die Python-Umgebung auslassen.
 *.sqlite*
+
+.venv/
+
+# Lokale Gestaltungsvorschläge, Sicherungen und PDF-Auszüge
+/entwuerfe/
+MamaPapaBank-*.json
+Kontoauszug-*.pdf
+.env.*

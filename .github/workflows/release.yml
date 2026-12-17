@@ -1,0 +1,77 @@
+name: MamaPapaBank veröffentlichen
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Version, Konfiguration und Banklogik prüfen
+        run: |
+          test "$GITHUB_REF" = "refs/tags/v$(python -c 'import json; print(json.load(open("mama_papa_bank/config.json"))["version"])')"
+          python -m pip install -r mama_papa_bank/requirements.txt
+          python -m unittest discover -s tests -v
+          node --check mama_papa_bank/web/app.js
+          docker compose config -q
+
+  images:
+    needs: test
+    strategy:
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            arch: amd64
+          - runner: ubuntu-24.04-arm
+            arch: aarch64
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Docker-Image auf der Zielarchitektur bauen und starten
+        env:
+          ARCH: ${{ matrix.arch }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          image="mamapapabank:$version"
+          docker build --build-arg BUILD_ARCH="$ARCH" --build-arg BUILD_VERSION="$version" -t "$image" mama_papa_bank
+          docker run -d --name bank -p 127.0.0.1:3002:8000 "$image"
+          curl -fsS --retry 10 --retry-connrefused http://127.0.0.1:3002/health | jq -e --arg v "$version" '.ok and .version == $v'
+          docker save "$image" | gzip > "mamapapabank-$version-$ARCH.tar.gz"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: docker-${{ matrix.arch }}
+          path: mamapapabank-*.tar.gz
+          retention-days: 1
+
+  release:
+    needs: images
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: docker-*
+          merge-multiple: true
+      - name: GitHub-Release mit Docker-Images und Prüfsummen erstellen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum *.tar.gz > SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "MamaPapaBank ${GITHUB_REF_NAME#v}" \
+            --notes "Die Docker-Images für AMD64 und ARM64 (aarch64) lassen sich mit docker load importieren. [Installation und Updates](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/README.md) · [Änderungen](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/mama_papa_bank/CHANGELOG.md)" \
+            *.tar.gz SHA256SUMS

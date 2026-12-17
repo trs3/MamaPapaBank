@@ -5,12 +5,19 @@
   <title>MamaPapaBank</title>
   <link rel="icon" href="pig.svg" />
   <link rel="stylesheet" href="style.css" />
+  <!-- Die Kopfzeile bleibt beim Wechsel zwischen Anmeldung und Konten bestehen. -->
   <header>
+    <!-- app.js kopiert die Euro-Münze für die Animationen. -->
     <div class="brand"><i>€</i>MamaPapaBank</div>
     <div id="nav"></div>
   </header>
+  <!-- app.js füllt den Hauptbereich je nach Anmeldung mit der passenden Ansicht. -->
   <main></main>
+  <footer id="version"></footer>
+  <!-- Ein gemeinsamer Dialog für PIN, Buchungen und Kontoverwaltung. -->
   <dialog></dialog>
+  <!-- Kurze Rückmeldungen werden auch von Bildschirmlesern angekündigt. -->
   <div id="toast" role="status"></div>
+  <!-- Das Skript startet erst, wenn alle benötigten Elemente vorhanden sind. -->
   <script src="app.js"></script>
 </html>

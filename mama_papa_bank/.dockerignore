@@ -1,0 +1,12 @@
+# Nur die zum Bauen und Starten benötigten Dateien in den Build-Kontext aufnehmen.
+*
+!Dockerfile
+!config.json
+!requirements.txt
+!server.py
+!statement.py
+!web/
+!web/index.html
+!web/pig.svg
+!web/style.css
+!web/app.js

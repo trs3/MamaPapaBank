@@ -1,11 +1,15 @@
+# Lokaler Start der Bank mit Docker Compose. Home Assistant nutzt stattdessen die config.json.
 services:
   bank:
     build: ./mama_papa_bank
     restart: unless-stopped
+    # Standardmäßig ist die Bank nur auf diesem Rechner unter Port 3002 erreichbar.
     ports:
       - "${APP_HOST:-127.0.0.1}:${APP_PORT:-3002}:8000"
+    # Das Volume bewahrt die SQLite-Datei auch beim Austausch des Containers auf.
     volumes:
       - bank-data:/data
+    # Die Prüfung läuft im Container und verwendet deshalb den internen Port 8000.
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health',timeout=3)"]
       interval: 20s

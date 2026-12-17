@@ -1,6 +1,9 @@
+/* Größen gelten einschließlich Innenabstand und Rahmen. Das hält die Karten auch auf kleinen Bildschirmen im Raster. */
 * {
   box-sizing: border-box;
 }
+
+/* Schrift und gemeinsame Farben für alle Ansichten. Die Variablen werden auch von den animierten Münzen verwendet. */
 :root {
   font:
     16px/1.45 ui-rounded,
@@ -20,12 +23,16 @@ p,
 fieldset {
   margin: 0;
 }
+
+/* Kopf und Inhalt bekommen dieselbe Breite, damit Logo und Konto links bündig beginnen. */
 header,
 main {
   max-width: 760px;
   margin: auto;
   padding: 20px;
 }
+
+/* Gemeinsame Anordnung für Elemente, die nebeneinander stehen. */
 header,
 .brand,
 .split,
@@ -60,6 +67,8 @@ h2,
   font-size: clamp(17px, 4vw, 23px);
   gap: 8px;
 }
+
+/* Runde Symbole für das Logo und die Vorzeichen der Buchungen. */
 i {
   font-style: normal;
   display: grid;
@@ -73,7 +82,10 @@ i {
   font-weight: 900;
   font-size: 21px;
 }
-.brand i {
+
+/* Die fallenden Münzen sind Kopien des Logos außerhalb der Kopfzeile. Beide brauchen dieselben Maße. */
+.brand i,
+#coin-rain i {
   width: 34px;
   height: 34px;
   border: 2px solid;
@@ -91,6 +103,8 @@ h2 {
   margin: 32px 0 16px;
   overflow-wrap: anywhere;
 }
+
+/* Startbildschirm mit Sparschwein, Profilauswahl oder erster Einrichtung. */
 .welcome {
   text-align: center;
   max-width: 520px;
@@ -108,6 +122,8 @@ p {
   margin: 12px auto 24px;
   max-width: 360px;
 }
+
+/* Gemeinsame Größe der Eingabefelder und Schaltflächen für die Bedienung mit dem Finger. */
 button,
 input,
 select {
@@ -126,6 +142,8 @@ button {
   font-weight: 750;
   transition: transform 0.15s;
 }
+
+/* Beim Drücken bewegt sich die Schaltfläche in Richtung ihres Schattens. */
 button:hover {
   transform: translateY(-2px);
 }
@@ -151,6 +169,8 @@ button:disabled {
   text-underline-offset: 5px;
   font-size: 16px;
 }
+
+/* Die Profile beim Anmelden und die Kontoreiter der Eltern dürfen in eine weitere Zeile umbrechen. */
 .profiles,
 .tabs {
   flex-wrap: wrap;
@@ -183,27 +203,34 @@ button:disabled {
 #in {
   background: var(--mint);
 }
+
+/* Gelbes Guthabenfeld der Eltern. Das Bild bleibt mittig, die Beschriftung beginnt oben. */
 .hero {
   background: var(--yellow);
   border: 2px solid;
   border-radius: 26px;
   box-shadow: 0 4px var(--ink);
   margin: 24px 0;
-  padding: 20px 5%;
+  align-items: flex-start;
   min-height: 154px;
 }
 .hero img {
+  align-self: center;
   width: 28%;
   max-width: 185px;
+}
+.hero strong {
+  display: block;
 }
 .hero > div {
   min-width: 0;
 }
 .balance {
   font-size: clamp(32px, 8vw, 64px);
-  margin-top: 6px;
   overflow-wrap: anywhere;
 }
+
+/* Drei Aktionen pro Zeile im Elternbereich, zwei Felder für die Kontoübersicht. */
 .actions,
 .plans {
   display: grid;
@@ -218,23 +245,57 @@ button:disabled {
   grid-template-columns: 1fr 1fr;
   margin-top: 22px;
 }
+
+/* Gemeinsame Innenabstände halten die Beschriftungen beider Ansichten auf gleicher Höhe. */
+.hero,
+.plans > div,
+.history,
+form {
+  padding: 20px;
+}
 .plans > div,
 .history,
 form {
   background: white;
-  padding: 20px;
   border-radius: 20px;
   border: 1px solid #dfe1df;
 }
+.plans > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  border: 2px solid var(--ink);
+  background: #c4f4e5;
+  box-shadow: 0 3px var(--ink);
+}
+
+/* Nur bei den Eltern zeigt die zweite Karte den Zinssatz. Bei Kindern steht dort das Taschengeld. */
+.plans:not(.child-summary) > div + div {
+  background: #e5dfff;
+}
+.plans small {
+  margin-top: 4px;
+  color: #384660;
+}
 .plans strong {
   display: block;
-  margin: 4px 0;
+  font-size: clamp(29px, 7vw, 46px);
+  font-weight: 850;
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+}
+
+/* Gleicher Abstand zwischen Überschrift und Betrag in beiden Ansichten. */
+.hero .balance,
+.plans strong {
+  margin: 10px 0 6px;
 }
 small {
   display: block;
   color: #526078;
   font-size: 14px;
 }
+
+/* Kontobewegungen mit aufklappbaren Details. Die Trennlinie beginnt erst bei der zweiten Zeile. */
 .history {
   padding: 0 22px;
 }
@@ -243,20 +304,86 @@ small {
   margin: 0;
   padding: 32px 0;
 }
-article {
-  padding: 22px 0;
-}
-article + article {
+details + details {
   border-top: 1px solid #e1e4ea;
 }
-.row div {
-  overflow-wrap: anywhere;
+summary::-webkit-details-marker {
+  display: none;
 }
-.row b {
-  margin-left: auto;
-  white-space: nowrap;
+.row {
+  padding: 18px 0;
+  cursor: pointer;
+  list-style: none;
+}
+.row:hover strong, details[open] .row strong {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.row span {
+  overflow-wrap: anywhere;
   font-size: 18px;
 }
+
+/* Die Striche liegen genau im Kreismittelpunkt. Für das Plus kommt ein zweiter, um 90 Grad gedrehter Strich hinzu. */
+.sign {
+  width: 48px;
+  height: 48px;
+  position: relative;
+}
+.sign::before,
+.sign.green::after {
+  content: "";
+  position: absolute;
+  width: 54%;
+  height: 5px;
+  inset: 0;
+  margin: auto;
+  background: currentColor;
+  border-radius: 4px;
+}
+.sign.green::after {
+  transform: rotate(90deg);
+}
+
+/* Auch bei langen Betreffzeilen bleibt der Betrag rechtsbündig. Ziffern sind jeweils gleich breit. */
+.row b {
+  margin-left: auto;
+  font-size: clamp(22px, 5vw, 32px);
+  font-weight: 850;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  flex-shrink: 0;
+  max-width: 55%;
+  text-align: right;
+}
+.detail {
+  padding: 0 0 22px;
+}
+
+/* Beschriftungen dürfen neben dem Kontrollkästchen umbrechen, ohne es zusammenzudrücken. */
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+}
+.check input {
+  flex: none;
+  width: 22px;
+  min-height: 22px;
+  margin: 0;
+  accent-color: #087157;
+}
+form > *, input[type=file] {
+  min-width: 0;
+}
+#backup {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Farben für Gutschriften, Abhebungen und Fehlermeldungen. */
 .green {
   color: #087157;
 }
@@ -267,8 +394,10 @@ article + article {
 i.red {
   background: #ffe5de;
 }
+
+/* Die Breite des rechten Balkenstücks berechnet app.js. Bei einer Abhebung bleibt links das restliche Guthaben grün. */
 .meter {
-  height: 12px;
+  height: 26px;
   background: #dce4ef;
   border-radius: 12px;
   overflow: hidden;
@@ -286,13 +415,73 @@ i.red {
 .out b {
   background: #ff826e;
 }
-.meter + .split strong,
-.meter + .split small {
-  font-size: 13px;
+
+/* Die Rechnung darf bei langen Beträgen zwischen den einzelnen Rechenschritten umbrechen. */
+.equation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 0.3em;
+  margin-top: 12px;
+  font-size: clamp(20px, 5.6vw, 34px);
+  font-weight: 850;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
 }
-.meter + .split strong {
+
+/* Die Vorschau passt die Schrift an die verfügbare Breite im Dialog an. 6cqi sind 6 % dieser Breite. */
+#preview {
+  container-type: inline-size;
+}
+#preview .equation {
+  font-size: clamp(16px, 6cqi, 21px);
+  font-variant-numeric: tabular-nums;
+}
+#preview .equation b {
+  font-weight: inherit;
+}
+
+/* Vor der ersten Eingabe ist der rote Anteil genau null. Die reservierte Textzeile hält den Dialog beim Tippen ruhig. */
+#preview .out b {
+  min-width: 0;
+}
+#preview .meter + small {
+  min-height: 1.45em;
+}
+
+/* Das Datum steht links unter dem Balken. Für den Prozentwert ist bei Bedarf die nächste Zeile frei. */
+.meter-caption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  text-align: left;
+}
+.meter-caption small:last-child,
+.meter + small {
+  margin-left: auto;
+  font-weight: 700;
   text-align: right;
 }
+
+/* Verlauf und PDF bleiben nebeneinander und rutschen bei Bedarf zusammen unter die Überschrift. */
+.history-title {
+  margin: 30px 0 16px;
+  flex-wrap: wrap;
+}
+.history-title h2 {
+  margin: 0;
+}
+.history-tools {
+  display: flex;
+  gap: 10px;
+}
+.history-tools button {
+  font-size: 15px;
+  padding: 8px 14px;
+  min-height: 42px;
+  background: white;
+}
+
+/* Anmeldung und Dialoge haben dieselbe maximale Breite. Auf kleinen Geräten bleibt am Rand Platz. */
 dialog,
 #login form {
   width: min(420px, 94vw);
@@ -331,6 +520,8 @@ select {
   font-weight: 500;
   border-color: #ccd3dc;
 }
+
+/* Die Tierbilder dienen als Beschriftung der Auswahlfelder. Die Felder selbst bleiben per Tastatur erreichbar. */
 fieldset {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -358,6 +549,8 @@ fieldset span {
 :focus-visible + span {
   outline: 2px solid;
 }
+
+/* Leere Meldungen belegen keinen Platz. Kurze Hinweise erscheinen am unteren Bildschirmrand. */
 .error:empty,
 #toast:empty {
   display: none;
@@ -372,6 +565,8 @@ fieldset span {
   padding: 12px 20px;
   border-radius: 14px;
 }
+
+/* Handyansicht. Die Einstellungen bekommen unter den beiden Buchungsschaltflächen eine eigene Zeile. */
 @media (max-width: 520px) {
   header,
   main {
@@ -386,6 +581,11 @@ fieldset span {
   #settings {
     grid-column: span 2;
   }
+  .hero strong,
+  .plans b {
+    font-size: 14px;
+  }
+  .hero,
   .plans > div,
   .history {
     padding: 14px;
@@ -397,18 +597,14 @@ fieldset span {
   .split {
     gap: 7px;
   }
-  .row b {
+  .row span {
     font-size: 16px;
   }
-  .row small,
-  .meter + .split small,
-  .meter + .split strong {
-    font-size: 12px;
-  }
-  .row i {
-    width: 32px;
-    height: 32px;
-    font-size: 17px;
+
+  .sign {
+    width: 38px;
+    height: 38px;
+    font-size: 28px;
   }
   .hero img {
     width: 30%;
@@ -419,4 +615,301 @@ fieldset span {
   .profiles button {
     width: 44%;
   }
+}
+
+/* Große, gleich breite Ziffern erleichtern die PIN-Eingabe im Kinderbereich. */
+.child-pin input {
+  text-align: center;
+  font-size: clamp(26px, 7vw, 36px);
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  font-variant-numeric: tabular-nums;
+  padding-inline: 5px;
+}
+.child-pin input::placeholder {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: normal;
+}
+
+/* Das Minus hinter „Geld abheben“ skaliert mit der Schriftgröße der Schaltfläche. */
+#out {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+#out .sign {
+  font-size: inherit;
+  width: 1.65em;
+  height: 1.65em;
+}
+#out .sign::before {
+  height: 0.2em;
+}
+.child-out {
+  background: #ffb6a6;
+  width: 100%;
+  font-size: 22px;
+}
+
+/* Eine Karte je Auszahlungsanfrage. Die verfügbaren Aktionen bestimmt withdrawalCards() in app.js. */
+.withdrawal {
+  margin-top: 20px;
+  background: #fff6d6;
+  padding: 18px;
+  border-radius: 20px;
+  border: 2px solid var(--ink);
+}
+.withdrawal strong {
+  display: block;
+  font-size: 28px;
+}
+.reason {
+  overflow-wrap: anywhere;
+  font-weight: 700;
+}
+.decisions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 14px;
+}
+.decisions button {
+  flex: 1;
+  background: white;
+}
+.decisions button:first-child {
+  background: var(--mint);
+}
+.badge {
+  display: inline-block;
+  background: var(--yellow);
+  font-size: 13px;
+  padding: 2px 6px;
+  border-radius: 8px;
+}
+
+.blue {
+  color: #2058bd;
+}
+
+/* Das Taschengeldfeld rechts bleibt quadratisch und höchstens 200 Pixel breit. Der Rest gehört dem Guthaben. */
+.child-summary {
+  grid-template-columns: minmax(0, 1fr) min(48%, 200px);
+}
+@media (max-width: 375px) {
+  .child-summary strong {
+    font-size: 7.6vw;
+  }
+}
+.child-summary > div:last-child {
+  width: 100%;
+  aspect-ratio: 1;
+  align-self: start;
+}
+@media (max-width: 360px) {
+  .hero,
+  .child-summary > div {
+    padding: 10px;
+  }
+  .hero strong,
+  .child-summary b {
+    font-size: 13px;
+  }
+}
+.child-summary > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.child-summary > div:first-child {
+  background: var(--yellow);
+  padding-bottom: 6px;
+}
+
+/* Auf dem Handy füllt das Schwein den Platz unter der Zahl. pigSlot() in app.js berücksichtigt die Ausrichtung rechts unten. */
+.child-summary img {
+  flex: 1 0 52px;
+  min-height: 0;
+  height: 0;
+  width: 100%;
+  object-fit: contain;
+  object-position: right bottom;
+}
+
+/* Ab dieser Breite passt das Schwein neben das Guthaben und überspannt beide Textzeilen. */
+@media (min-width: 660px) {
+  .child-summary > div:first-child {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 38%;
+    grid-template-rows: auto 1fr;
+    column-gap: 8px;
+    padding-bottom: 20px;
+  }
+  .child-summary img {
+    grid-area: 1 / 2 / 3 / 3;
+    height: 100%;
+    object-position: center;
+  }
+}
+
+/* Die Zinssumme bleibt mit Vorzeichen und Eurozeichen zusammen, auch wenn der Satz umbricht. */
+.interest {
+  max-width: none;
+  color: var(--ink);
+  text-align: center;
+  font-size: clamp(16px, 3vw, 19px);
+  margin: 22px 0 18px;
+  text-wrap: balance;
+}
+.interest strong {
+  font-size: 1.15em;
+  font-weight: 850;
+  white-space: nowrap;
+}
+
+/* Die Animation liegt über der gesamten Seite, ohne Eingaben abzufangen oder Scrollbalken zu erzeugen. */
+#coin-rain {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Münzen und Funken sind nur während ihrer jeweiligen Flugzeit sichtbar. app.js steuert die Bewegung. */
+#coin-rain > * {
+  position: absolute;
+  top: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Die negativen Ränder verschieben die Mitte jedes Symbols auf seine berechnete Startposition. */
+#coin-rain > i {
+  margin: -17px;
+}
+#coin-rain > span {
+  width: 6px;
+  height: 12px;
+  margin: -6px -3px;
+  border-radius: 6px;
+  background: #ffbf35;
+  border: 1px solid var(--ink);
+}
+
+/* Auch bei einer Änderung der Systemeinstellung während der Animation verschwinden die Münzen. */
+@media (prefers-reduced-motion: reduce) {
+  #coin-rain {
+    display: none;
+  }
+}
+
+/* Elternbereich mit Sicherung, Wiederherstellungscode und gesonderter Warnfarbe für das endgültige Löschen. */
+.parent-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+}
+.text-link {
+  color: #495773;
+  font-size: 14px;
+  padding: 6px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.text-link.red {
+  color: #b13b2e;
+}
+.danger {
+  background: #b13b2e;
+  color: white;
+}
+dialog code {
+  display: block;
+  background: #f7f6f0;
+  border-radius: 12px;
+  padding: 12px;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+dialog summary {
+  cursor: pointer;
+}
+
+/* Der Pfeil zeigt, ob die Kurve gerade ein- oder ausgeklappt ist. */
+#chart-toggle::before {
+  content: "⌄";
+  display: inline-block;
+  margin-right: 6px;
+  transform: translateY(-2px);
+}
+#chart-toggle[aria-expanded="true"] {
+  background: var(--mint);
+}
+#chart-toggle[aria-expanded="true"]::before {
+  transform: translateY(3px) rotate(180deg);
+}
+#balance-chart {
+  margin: 20px 0;
+  padding: 18px 20px 11px;
+  background: white;
+  border: 2px solid var(--ink);
+  border-radius: 20px;
+  box-shadow: 0 3px var(--ink);
+}
+#balance-chart h2 {
+  margin: 0;
+  font-size: 21px;
+}
+#balance-chart svg {
+  display: block;
+  width: 100%;
+  height: 155px;
+  touch-action: pan-y;
+  cursor: crosshair;
+}
+#balance-chart text {
+  fill: #526078;
+  font-size: 13px;
+  font-weight: 600;
+  user-select: none;
+}
+#balance-chart .tip {
+  fill: var(--ink);
+  font-size: 14px;
+  font-weight: 750;
+}
+@media (max-width: 520px) {
+  .history-tools {
+    width: 100%;
+    margin-top: 6px;
+    gap: 7px;
+  }
+  .history-tools button {
+    flex: auto;
+    font-size: clamp(13px, 3.75vw, 15px);
+    padding: 8px 4px;
+  }
+  #balance-chart {
+    padding: 14px 12px 6px;
+  }
+  #balance-chart h2 {
+    font-size: 17px;
+  }
+  #balance-chart small {
+    font-size: 12px;
+  }
+}
+
+/* Die installierte Version bleibt auch ohne Anmeldung ablesbar. */
+#version {
+  text-align: center;
+  font-size: 13px;
+  color: #526078;
+  padding: 0 14px 22px;
 }

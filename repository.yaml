@@ -1,3 +1,4 @@
+# Home Assistant zeigt diese Angaben beim Hinzufügen des App-Repositories an.
 name: MamaPapaBank
 url: https://github.com/trs3/MamaPapaBank
 maintainer: trs3
