@@ -1,0 +1,422 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  font:
+    16px/1.45 ui-rounded,
+    "Avenir Next",
+    system-ui,
+    sans-serif;
+  color: #1b2840;
+  background: #f7f6f0;
+  --ink: #1b2840;
+  --mint: #9aead2;
+  --yellow: #ffdc72;
+}
+body,
+h1,
+h2,
+p,
+fieldset {
+  margin: 0;
+}
+header,
+main {
+  max-width: 760px;
+  margin: auto;
+  padding: 20px;
+}
+header,
+.brand,
+.split,
+.row,
+.tabs,
+.hero,
+.profiles {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+header,
+.split,
+.hero {
+  justify-content: space-between;
+}
+header {
+  height: 88px;
+}
+main {
+  padding-bottom: 64px;
+}
+.brand,
+h1,
+h2,
+.balance {
+  letter-spacing: -0.045em;
+  font-weight: 850;
+  line-height: 1.15;
+}
+.brand {
+  font-size: clamp(17px, 4vw, 23px);
+  gap: 8px;
+}
+i {
+  font-style: normal;
+  display: grid;
+  place-items: center;
+  height: 42px;
+  width: 42px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #dbf7eb;
+  color: #10755f;
+  font-weight: 900;
+  font-size: 21px;
+}
+.brand i {
+  width: 34px;
+  height: 34px;
+  border: 2px solid;
+  background: var(--yellow);
+  color: var(--ink);
+  box-shadow: 1px 2px var(--ink);
+  transform: rotate(-12deg);
+}
+h1 {
+  font-size: clamp(24px, 5vw, 36px);
+  overflow-wrap: anywhere;
+}
+h2 {
+  font-size: 23px;
+  margin: 32px 0 16px;
+  overflow-wrap: anywhere;
+}
+.welcome {
+  text-align: center;
+  max-width: 520px;
+  margin: 3vh auto;
+}
+.welcome img {
+  width: 170px;
+  margin-bottom: 12px;
+}
+.welcome h1 {
+  font-size: 38px;
+}
+p {
+  color: #536075;
+  margin: 12px auto 24px;
+  max-width: 360px;
+}
+button,
+input,
+select {
+  font: inherit;
+  border: 2px solid var(--ink);
+  padding: 11px 15px;
+  border-radius: 15px;
+  min-height: 48px;
+  color: inherit;
+  background: white;
+}
+button {
+  cursor: pointer;
+  background: var(--yellow);
+  box-shadow: 0 3px var(--ink);
+  font-weight: 750;
+  transition: transform 0.15s;
+}
+button:hover {
+  transform: translateY(-2px);
+}
+button:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+button:disabled {
+  opacity: 0.6;
+}
+.quiet,
+.parent {
+  box-shadow: none;
+  border: 0;
+  background: transparent;
+  padding: 6px;
+  color: #495773;
+  font-size: 14px;
+}
+.parent {
+  margin-top: 24px;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  font-size: 16px;
+}
+.profiles,
+.tabs {
+  flex-wrap: wrap;
+  padding: 6px 0;
+  gap: 14px;
+}
+.profiles {
+  justify-content: center;
+}
+.profiles button {
+  background: white;
+  width: 142px;
+  overflow-wrap: anywhere;
+  font-size: 20px;
+  padding: 20px 10px;
+}
+.profiles span {
+  display: block;
+  font-size: 48px;
+}
+.tabs {
+  margin-top: 16px;
+}
+.tabs button {
+  background: white;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.tabs .active,
+#in {
+  background: var(--mint);
+}
+.hero {
+  background: var(--yellow);
+  border: 2px solid;
+  border-radius: 26px;
+  box-shadow: 0 4px var(--ink);
+  margin: 24px 0;
+  padding: 20px 5%;
+  min-height: 154px;
+}
+.hero img {
+  width: 28%;
+  max-width: 185px;
+}
+.hero > div {
+  min-width: 0;
+}
+.balance {
+  font-size: clamp(32px, 8vw, 64px);
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+.actions,
+.plans {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.actions button {
+  background: white;
+  padding: 10px 6px;
+}
+.plans {
+  grid-template-columns: 1fr 1fr;
+  margin-top: 22px;
+}
+.plans > div,
+.history,
+form {
+  background: white;
+  padding: 20px;
+  border-radius: 20px;
+  border: 1px solid #dfe1df;
+}
+.plans strong {
+  display: block;
+  margin: 4px 0;
+}
+small {
+  display: block;
+  color: #526078;
+  font-size: 14px;
+}
+.history {
+  padding: 0 22px;
+}
+.history p {
+  text-align: center;
+  margin: 0;
+  padding: 32px 0;
+}
+article {
+  padding: 22px 0;
+}
+article + article {
+  border-top: 1px solid #e1e4ea;
+}
+.row div {
+  overflow-wrap: anywhere;
+}
+.row b {
+  margin-left: auto;
+  white-space: nowrap;
+  font-size: 18px;
+}
+.green {
+  color: #087157;
+}
+.red,
+.error {
+  color: #b13b2e;
+}
+i.red {
+  background: #ffe5de;
+}
+.meter {
+  height: 12px;
+  background: #dce4ef;
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 16px 0 7px;
+  display: flex;
+  justify-content: flex-end;
+}
+.meter b {
+  background: #30b592;
+  min-width: 2px;
+}
+.out {
+  background: #80dcc5;
+}
+.out b {
+  background: #ff826e;
+}
+.meter + .split strong,
+.meter + .split small {
+  font-size: 13px;
+}
+.meter + .split strong {
+  text-align: right;
+}
+dialog,
+#login form {
+  width: min(420px, 94vw);
+  margin: auto;
+}
+dialog {
+  border: none;
+  border-radius: 24px;
+  color: inherit;
+  padding: 0;
+}
+dialog::backdrop {
+  background: #15223888;
+  backdrop-filter: blur(4px);
+}
+form {
+  display: grid;
+  gap: 16px;
+  text-align: left;
+  padding: 26px;
+}
+form h2 {
+  margin: 0 0 6px;
+}
+label,
+legend {
+  font-weight: 700;
+  font-size: 15px;
+}
+input,
+select {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  font-size: 16px;
+  font-weight: 500;
+  border-color: #ccd3dc;
+}
+fieldset {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: none;
+  padding: 0;
+  gap: 4px;
+}
+fieldset input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  min-height: 1px;
+}
+fieldset span {
+  display: block;
+  text-align: center;
+  padding: 5px;
+  font-size: 26px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+:checked + span {
+  background: var(--mint);
+}
+:focus-visible + span {
+  outline: 2px solid;
+}
+.error:empty,
+#toast:empty {
+  display: none;
+}
+#toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 14px;
+}
+@media (max-width: 520px) {
+  header,
+  main {
+    padding: 14px;
+  }
+  header {
+    height: 70px;
+  }
+  .actions {
+    grid-template-columns: 1fr 1fr;
+  }
+  #settings {
+    grid-column: span 2;
+  }
+  .plans > div,
+  .history {
+    padding: 14px;
+  }
+  .history {
+    padding-block: 0;
+  }
+  .row,
+  .split {
+    gap: 7px;
+  }
+  .row b {
+    font-size: 16px;
+  }
+  .row small,
+  .meter + .split small,
+  .meter + .split strong {
+    font-size: 12px;
+  }
+  .row i {
+    width: 32px;
+    height: 32px;
+    font-size: 17px;
+  }
+  .hero img {
+    width: 30%;
+  }
+  .hero {
+    min-height: 126px;
+  }
+  .profiles button {
+    width: 44%;
+  }
+}

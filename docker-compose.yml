@@ -1,0 +1,15 @@
+services:
+  bank:
+    build: ./mama_papa_bank
+    restart: unless-stopped
+    ports:
+      - "${APP_HOST:-127.0.0.1}:${APP_PORT:-3002}:8000"
+    volumes:
+      - bank-data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health',timeout=3)"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+volumes:
+  bank-data:
